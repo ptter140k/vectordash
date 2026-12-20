@@ -1,0 +1,25 @@
+Vector Dash uses raylib 5.5, Copyright (c) 2013-2025 Ramon Santamaria.
+raylib is licensed under the zlib/libpng license:
+Copyright (c) 2013-2025 Ramon Santamaria (@raysan5)
+This software is provided "as-is", without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use
+of this software.
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it freely,
+subject to the following restrictions:
+1. The origin of this software must not be misrepresented; you must not claim
+   that you wrote the original software. If you use this software in a product,
+   an acknowledgment in the product documentation would be appreciated but is
+   not required.
+2. Altered source versions must be plainly marked as such, and must not be
+   misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+
+LLVM-MinGW and CMake are build-time tools and are not included in the game
+release archive.
+
+Silkscreen Bold is a bundled display font by The Silkscreen Project Authors,
+obtained from Google Fonts at commit
+8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5. It is licensed under the SIL Open
+Font License, Version 1.1. The full license is included at
+assets/fonts/Silkscreen-OFL.txt.

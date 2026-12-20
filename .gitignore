@@ -1,0 +1,13 @@
+.tools/
+build/
+release/
+dist/
+VectorDash-Windows-x64.zip
+VectorDash-Windows-x64.zip.sha256
+VectorDash-Linux-x86_64.tar.gz
+VectorDash-Linux-x86_64.tar.gz.sha256
+VectorDash.exe
+*.user
+*.tmp
+core
+.cxx/

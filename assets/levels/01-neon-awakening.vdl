@@ -1,0 +1,34 @@
+# VECTOR DASH level data v1
+# Records: level;id;title;subtitle;bpm;length;scrollSpeed
+#          theme;skyTop;skyBottom;accent;accentAlt;highlight;floor (#RRGGBB)
+#          object;kind;x;y;width;height;amplitude;phase;value
+level;neon_awakening;Neon Awakening;Find the pulse;112;14800;315
+theme;#0B20E8;#5A1ACB;#32E8FF;#A452FF;#D1FF6C;#101A63
+object;spike;1080;568;40;42;0;0;0
+object;spike;1740;568;40;42;0;0;0
+object;spike;2430;568;40;42;0;0;0
+object;spike;2520;568;40;42;0;0;0
+object;spike;3200;568;40;42;0;0;0
+object;spike;3930;568;40;42;0;0;0
+object;spike;4690;568;40;42;0;0;0
+object;spike;5510;568;40;42;0;0;0
+object;spike;6280;568;40;42;0;0;0
+object;spike;6360;568;40;42;0;0;0
+object;spike;7110;568;40;42;0;0;0
+object;spike;7870;568;40;42;0;0;0
+object;spike;8640;568;40;42;0;0;0
+object;spike;9420;568;40;42;0;0;0
+object;spike;10200;568;40;42;0;0;0
+object;spike;10320;568;40;42;0;0;0
+object;spike;11020;568;40;42;0;0;0
+object;spike;11840;568;40;42;0;0;0
+object;spike;12660;568;40;42;0;0;0
+object;spike;12720;568;40;42;0;0;0
+object;spike;13480;568;40;42;0;0;0
+object;collectible;2050;500;28;28;0;0;0
+object;collectible;5000;470;28;28;0;0;0
+object;collectible;8930;490;28;28;0;0;0
+object;collectible;12140;450;28;28;0;0;0
+object;checkpoint;7400;570;32;40;0;0;0
+object;jump_pad;10940;585;42;25;0;0;1.15
+object;finish;14700;110;30;500;0;0;0

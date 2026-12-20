@@ -1,0 +1,75 @@
+plugins {
+    id "com.android.application"
+}
+
+def repoRoot = rootProject.projectDir.parentFile.parentFile
+def raylibSource = new File(repoRoot, ".tools/src/raylib-5.5")
+
+android {
+    namespace "com.vectordash.android"
+    compileSdk 35
+    ndkVersion "27.2.12479018"
+
+    defaultConfig {
+        applicationId "com.vectordash.android"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "0.1.0"
+
+        ndk {
+            abiFilters "arm64-v8a"
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DPLATFORM=Android",
+                          "-DANDROID_PLATFORM=android-24",
+                          "-DANDROID_ABI=arm64-v8a",
+                          "-DANDROID_STL=c++_static",
+                          "-DVECTORDASH_ANDROID=ON",
+                          "-DVECTORDASH_BUILD_TESTS=OFF",
+                          "-DVECTORDASH_RAYLIB_SOURCE_DIR=${raylibSource.absolutePath}"
+                cppFlags "-std=c++20"
+                targets "VectorDash"
+            }
+        }
+    }
+
+    signingConfigs {
+        localDebug {
+            storeFile new File(repoRoot, ".tools/android/keys/vectordash-debug.keystore")
+            storePassword "android"
+            keyAlias "vectordash-debug"
+            keyPassword "android"
+            storeType "JKS"
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.localDebug
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file("${repoRoot}/CMakeLists.txt")
+            version "3.22.1"
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDir(new File(repoRoot, "assets"))
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+}
