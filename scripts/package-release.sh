@@ -23,5 +23,5 @@ cp "$root_dir/THIRD_PARTY_LICENSES.txt" "$stage_dir/THIRD_PARTY_LICENSES.txt"
 cp "$root_dir/LICENSE" "$stage_dir/LICENSE.txt"
 rm -f "$archive"
 (cd "$release_dir" && zip -qr -9 "$archive" "VectorDash-Windows-x64")
-sha256sum "$archive" | tee "$archive.sha256"
+(cd "$(dirname "$archive")" && sha256sum "$(basename "$archive")") | tee "$archive.sha256"
 echo "Release package: $archive"

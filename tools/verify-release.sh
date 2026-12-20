@@ -67,13 +67,17 @@ if command -v objdump >/dev/null 2>&1; then
 fi
 
 sidecar="${archive_path}.sha256"
-if [[ -f "${sidecar}" ]]; then
-  expected_hash="$(awk 'NR == 1 {print $1}' "${sidecar}")"
-  actual_hash="$(sha256sum "${archive_path}" | awk '{print $1}')"
-  if [[ -z "${expected_hash}" || "${expected_hash}" != "${actual_hash}" ]]; then
-    printf 'SHA-256 sidecar does not match the release archive\n' >&2
-    exit 1
-  fi
+if [[ ! -s "${sidecar}" ]]; then
+  printf 'SHA-256 sidecar not found: %s\n' "${sidecar}" >&2
+  exit 1
+fi
+expected_hash="$(awk 'NR == 1 {print $1}' "${sidecar}")"
+expected_name="$(awk 'NR == 1 {print $2}' "${sidecar}")"
+actual_hash="$(sha256sum "${archive_path}" | awk '{print $1}')"
+if [[ -z "${expected_hash}" || "${expected_hash}" != "${actual_hash}" ||
+      "${expected_name}" != "$(basename "${archive_path}")" ]]; then
+  printf 'SHA-256 sidecar does not match the release archive\n' >&2
+  exit 1
 fi
 
 printf '\nArchive contents:\n'

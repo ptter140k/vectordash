@@ -19,8 +19,8 @@
 
 | Platform | Artifact | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows x64 | `VectorDash-Windows-x64.zip` | 1,157,409 bytes | `9e17967b9ab285e11bde017176ffc504f51e18b54b8d563e8f0fa18791624894` |
-| Linux x86_64 | `VectorDash-Linux-x86_64.tar.gz` | 4,093,801 bytes | `77e7b440a54984b415265d4acafba7161a57f9476a5ee93d79e17171111845a5` |
+| Windows x64 | `VectorDash-Windows-x64.zip` | 1,157,405 bytes | `acbc425b23d233ddd69a3eeb463c2bc9795cf3b9994c064cf53a7b6a4a9ad56e` |
+| Linux x86_64 | `VectorDash-Linux-x86_64.tar.gz` | 4,093,815 bytes | `a533943872389ed8d99204b56b5c3062fc1a7e3624656516d0cadc7a036af164` |
 | Android arm64 | `dist/VectorDash-Android-arm64-v8a.apk` | 2,219,109 bytes | `d09debde14fd9d36e217ca73a1ba5d614fc132c7cec4c1504e25dec9a2485872` |
 
 The Linux tarball, Windows ZIP, and Android APK all passed their package integrity checks. The APK is signed with a local debug key for sideload testing, not Play Store submission.

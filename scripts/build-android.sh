@@ -248,7 +248,7 @@ artifact_dir="$repo_root/dist"
 mkdir -p "$artifact_dir"
 artifact="$artifact_dir/VectorDash-Android-arm64-v8a.apk"
 cp "$apk" "$artifact"
-sha256sum "$artifact" | tee "$artifact.sha256"
+(cd "$artifact_dir" && sha256sum "$(basename "$artifact")") | tee "$artifact.sha256"
 "$repo_root/tools/verify-android-apk.sh" "$artifact"
 
 adb="$sdk_root/platform-tools/adb"

@@ -25,5 +25,5 @@ cp "$root_dir/THIRD_PARTY_LICENSES.txt" "$stage_dir/THIRD_PARTY_LICENSES.txt"
 
 rm -f "$archive"
 tar -czf "$archive" -C "$release_dir" "$(basename "$stage_dir")"
-sha256sum "$archive" | tee "$archive.sha256"
+(cd "$(dirname "$archive")" && sha256sum "$(basename "$archive")") | tee "$archive.sha256"
 echo "Linux release package: $archive"

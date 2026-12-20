@@ -41,8 +41,10 @@ if [[ ! -s "$sidecar" ]]; then
     exit 1
 fi
 expected_hash="$(awk 'NR == 1 {print $1}' "$sidecar")"
+expected_name="$(awk 'NR == 1 {print $2}' "$sidecar")"
 actual_hash="$(sha256sum "$archive" | awk '{print $1}')"
-if [[ -z "$expected_hash" || "$expected_hash" != "$actual_hash" ]]; then
+if [[ -z "$expected_hash" || "$expected_hash" != "$actual_hash" ||
+      "$expected_name" != "$(basename "$archive")" ]]; then
     echo "SHA-256 sidecar does not match the Linux release archive" >&2
     exit 1
 fi
